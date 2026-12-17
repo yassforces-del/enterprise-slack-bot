@@ -34,7 +34,7 @@ desktop.ini
 .npm-cache/
 
 #unused files
-
 src/utils/parallelExecutor.ts
 src/utils/throttle.ts
-tests/sandbox/
+arbre.txt
+sandbox.ts
