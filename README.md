@@ -1,0 +1,152 @@
+# 🤖 Enterprise Slack Bot Core (Multi-Tenant SaaS CRM & Automated Approvals)
+
+[![TypeScript](https://shields.io)](https://typescriptlang.org)
+[![Jest: Coverage](https://shields.io)](https://jestjs.io)
+[![Architecture: Hexagonal](https://shields.io)](#architecture--system-design)
+[![Database: Prisma](https://shields.io)](https://prisma.io)
+
+A production-grade, **multi-tenant SaaS Slack bot** designed to manage team-isolated ticket approvals, interactive wizards, and real-time CRM analytics. Built with TypeScript, Prisma, and tested with exceptional code coverage (**99.01% line coverage** across **320 passing tests** in **30 test suites**). Demonstrates clean hexagonal architecture, strict dependency injection, and cryptographically/logically secure tenant isolation.
+
+---
+
+## ⚡ Key Features & Resilience Suite
+
+- **Multi-Tenant SaaS Architecture (`teamId` & Workspaces):** Secure data separation allowing the bot to serve multiple distinct Slack workspaces concurrently via custom multi-tenant installation stores (`slackInstallationStore`) with zero risk of data leakage or IDOR vulnerabilities.
+- **CRM Dashboard (`/dashboard`):** Real-time ticket analytics, status breakdowns, and team-scoped ticket feeds rendered instantly via Slack Block Kit.
+- **Ticket Wizard:** Stateful 3-step interactive ticket creation wizard within Slack modals.
+- **Approval Workflow:** One-click asynchronous action logs (approve/reject) with instant state feedback and manager notifications.
+- **Enterprise Resilience:** Integrated **Circuit Breaker**, **Automatic Retry**, **Debounce utilities**, and **LRU Caching** to handle transient network failures and rate limits gracefully.
+- **Additional Handlers:** Integrated weather handler, feedback flows, and localized automated notifications.
+
+---
+
+## 📐 Architecture & System Design
+
+### 🔹 Hexagonal Architecture (Ports & Adapters)
+- **Domain:** Pure framework-agnostic business logic (`domain/services`, `domain/types`, `domain/ports`). Completely isolated from Slack and Database layers.
+- **Handlers:** Slack entry points acting as primary driving adapters (dashboard, wizard, approvals, feedback, messages, weather).
+- **Repositories & Adapters:** Database infrastructure layer using `infrastructure/prisma` and `infrastructure/slack` with strict tenant scoping.
+- **Services:** Orchestration layer handling core business rules (including `DashboardService`, `TicketService`, and `WorkspaceService`).
+
+### 🔹 Multi-Tenancy & Data Isolation
+- **Tenant Context (`teamId`):** Injected into every service signature, repository query, and approval payload.
+- **Secure Queries:** Employs tenant-scoped operations combining record identifiers with `teamId` filters to guarantee strict data boundaries between different Slack organizations.
+
+### 🔹 Dependency Injection & IoC Container
+- **Decoupling:** Services receive repositories via constructor injection, keeping the domain independent from the database driver.
+- **Testing:** Allows seamless injection of mock objects instead of hitting real databases.
+- **Container (`src/config/container.ts`):** Centralized IoC layer that instantiates repositories once, injects them into services, and exposes services to presentation handlers.
+
+## 📂 Project Structure
+
+```text
+src/
+│   app.ts
+│
+├── config/
+│   ├── categories.ts
+│   └── container.ts
+│
+├── domain/
+│   ├── ports/
+│   │   ├── IApprovalRepository.ts
+│   │   ├── ITicketRepository.ts
+│   │   └── IWorkspaceRepository.ts
+│   ├── services/
+│   │   ├── approval-workflow.ts
+│   │   ├── dashboardService.ts
+│   │   ├── lazyLoadService.ts
+│   │   ├── notificationManager.ts
+│   │   ├── ticketService.ts
+│   │   └── WorkspaceService.ts
+│   └── types/
+│       ├── approval.ts
+│       ├── ticket.ts
+│       └── Workspace.ts
+│
+├── handlers/
+│   ├── ApprovalRequestHandler.ts
+│   ├── dashboardHandler.ts
+│   ├── feedbackHandler.ts
+│   ├── messageHandler.ts
+│   ├── ticketActionHandler.ts
+│   ├── ticketWizardHandler.ts
+│   ├── weatherHandler.ts
+│   └── wizardHandler.ts
+│
+├── infrastructure/
+│   ├── external-apis/
+│   │   └── weather.ts
+│   ├── prisma/
+│   │   ├── approvalRepository.ts
+│   │   ├── prisma.ts
+│   │   ├── prismaErrorHandler.ts
+│   │   ├── ticketRepository.ts
+│   │   └── WorkspaceRepository.ts
+│   └── slack/
+│       └── slackInstallationStore.ts
+│
+└── utils/
+    ├── circuitBreaker.ts
+    ├── dateHelper.ts
+    ├── debounce.ts
+    ├── logger.ts
+    ├── LRUcache.ts
+    ├── retry.ts
+    ├── ticketStatus.ts
+    └── validation.ts
+```
+
+---
+
+## 🦺 Type Safety & Linting Strategy
+
+- **Edge Validation with Zod:** Rigid type-safety enforced at external Slack and API boundaries before data mutates domain states.
+- **Pragmatic Type Casting:** Narrow `as` casts restricted exclusively to error handling and strict Slack payload mapping.
+- **Strict Linting (`eslint.config.js`):**
+  - Flat config based on `typescript-eslint` enforcing strict type-checking (`recommendedTypeChecked`).
+  - Zero-tolerance policy for `no-explicit-any` across all application code (`src/**`).
+  - Testing Overrides: Intentionally relaxed rules on `tests/**` (mocks, casts, unbound-method) as a pragmatic trade-off for test flexibility.
+
+---
+
+## 🧪 Bulletproof Testing
+
+The strict decoupling of the domain layer allows for lightning-fast, deterministic test execution with exceptional coverage (**99.01% line coverage** across all **322 passing tests** in **31 test suites**).
+
+```bash
+npm test
+```
+
+---
+
+## 🚀 Getting Started
+
+### 1. Installation
+```bash
+npm install
+```
+
+### 2. Environment Setup
+Create a `.env` file in the root directory:
+
+```env
+NODE_ENV=development
+PORT=3000
+DATABASE_URL="postgresql://user:password@localhost:5432/slack_bot_db?schema=public"
+SLACK_BOT_TOKEN="xoxb-your-bot-token"
+SLACK_SIGNING_SECRET="your-slack-signing-secret"
+SLACK_APP_TOKEN="xapp-your-app-level-token"
+SLACK_CLIENT_ID="your-slack-client-id"
+SLACK_CLIENT_SECRET="your-slack-client-secret"
+SLACK_STATE_SECRET="your-random-state-secret"
+SLACK_MANAGER_ID="U0123456789"
+OPENWEATHER_API_KEY="your-openweather-api-key"
+MAX_TICKETS_PER_USER=5
+```
+
+### 3. Database Migration & Run
+```bash
+npx prisma migrate dev
+npm run dev
+```

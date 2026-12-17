@@ -1,0 +1,56 @@
+{
+  "name": "slack-bot-formation",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch src/app.ts",
+    "build": "tsc",
+    "start": "node dist/app.js",
+    "test": "jest --coverage",
+    "lint": "eslint .",
+    "test:watch": "jest --watch",
+    "check:type": "tsc --noEmit",
+    "docs": "typedoc --out docs src/app.ts",
+    "sandbox": "tsx tests/sandbox/storage.ts",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio"
+  },
+  "keywords": [
+    "slack",
+    "bot",
+    "typescript",
+    "prisma"
+  ],
+  "author": "Yassine GOUGLOU",
+  "license": "ISC",
+  "description": "Slack bot built with TypeScript, Prisma and Jest",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "@slack/bolt": "^4.6.0",
+    "axios": "^1.13.2",
+    "dotenv": "^17.2.3",
+    "uuid": "^13.0.2",
+    "winston": "^3.19.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@swc/core": "^1.15.21",
+    "@swc/jest": "^0.2.39",
+    "@types/axios": "^0.9.36",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.6.0",
+    "@typescript-eslint/eslint-plugin": "^8.59.4",
+    "@typescript-eslint/parser": "^8.59.4",
+    "eslint": "^9.39.4",
+    "globals": "^17.12.0",
+    "jest": "^30.0.0",
+    "prisma": "^6.19.3",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typedoc": "^0.28.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.70.1"
+  }
+}

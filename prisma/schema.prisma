@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Ticket {
+  id             String       @id @default(cuid())
+  title          String
+  description    String
+  category       String
+  priority       Priority     @default(medium)
+  assignedTo     String?
+  createdBy      String
+  approvedBy     String?
+  status         TicketStatus @default(open)
+  createdAt      DateTime     @default(now())
+  managerComment String?
+  teamId         String
+
+  @@index([teamId])// index for teamId to optimize queries filtering by team
+  @@index([status])// index for status to optimize queries filtering by status  
+  @@index([teamId, status])// composite index for teamId and status to optimize queries filtering by both
+}
+
+model ApprovalRequest {
+  approvalId        String         @id @default(cuid())
+  ticketData        String
+  requestedBy       String
+  assignedToManager String
+  status            ApprovalStatus @default(pending)
+  createdAt         DateTime       @default(now())
+  validatedAt       DateTime?
+  resolvedBy        String?
+  assignedDept      String?
+  managerComment    String?
+  approvedBy        String?
+  rejectedBy        String?
+  rejectionReason   String?
+  teamId            String
+
+  @@index([teamId])// index for teamId to optimize queries filtering by team
+  @@index([status])// index for status to optimize queries filtering by status
+  @@index([assignedToManager])//index for assignedToManager to optimize queries filtering by assigned manager
+  @@index([teamId, status])//composite index for teamId and status to optimize queries filtering by both
+}
+
+model Workspace {
+  teamId      String   @id
+  teamName    String?
+  botToken    String
+  installedAt DateTime @default(now())// timestamp for when the bot was installed
+  updatedAt   DateTime @updatedAt // timestamp for when the bot was last updated
+}
+
+enum Priority {
+  low
+  medium
+  high
+}
+
+enum TicketStatus {
+  open
+  in_progress
+  resolved
+  closed
+}
+
+enum ApprovalStatus {
+  pending
+  approved
+  rejected
+}

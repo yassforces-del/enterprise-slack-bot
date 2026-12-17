@@ -1,0 +1,63 @@
+{
+    "display_information": {
+        "name": "My_Bot_Slack"
+    },
+    "features": {
+        "bot_user": {
+            "display_name": "My_Bot_Slack",
+            "always_online": false
+        },
+        "shortcuts": [
+            {
+                "name": "Feedback Form",
+                "type": "message",
+                "callback_id": "feedback_msg_shortcut",
+                "description": "Envoyer un avis sur ce message"
+            }
+        ],
+        "slash_commands": [
+            {
+                "command": "/dashboard",
+                "description": "Displays your real-time CRM dashboard and ticket metrics",
+                "should_escape": false
+            }
+        ]
+    },
+    "oauth_config": {
+        "redirect_urls": [
+            "http://localhost:3000/slack/oauth_redirect"
+        ],
+        "scopes": {
+            "bot": [
+                "dnd:read",
+                "app_mentions:read",
+                "channels:history",
+                "chat:write",
+                "commands",
+                "im:history",
+                "im:write",
+                "team:read",
+                "groups:history",
+                "users:read"
+            ]
+        },
+        "pkce_enabled": false
+    },
+    "settings": {
+        "event_subscriptions": {
+            "bot_events": [
+                "app_mention",
+                "message.channels",
+                "message.im"
+            ]
+        },
+        "interactivity": {
+            "is_enabled": true
+        },
+        "org_deploy_enabled": false,
+        "socket_mode_enabled": true,
+        "is_mcp_enabled": false,
+        "token_rotation_enabled": false,
+        "app_level_token_rotation_enabled": false
+    }
+}

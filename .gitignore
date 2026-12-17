@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build & Output
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Database (Prisma/SQLite)
+**/*.db
+**/*.db-journal
+src/generated/
+
+# OS & Logs
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+.venv/
+
+# IDE & Cache
+.vscode/
+.idea/
+.eslintcache
+
+#cache
+.npm-cache/
+
+#unused files
+
+src/utils/parallelExecutor.ts
+src/utils/throttle.ts
+tests/sandbox/
