@@ -1,7 +1,7 @@
 # 🤖 Enterprise Slack Bot Core (Multi-Tenant SaaS CRM & Automated Approvals)
 
-[![TypeScript](https://shields.io)](https://typescriptlang.org)
-[![Jest: Coverage](https://shields.io)](https://jestjs.io)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
+[Jest: Coverage][![Coverage-99.01%25-brightgreen?style=for-the-badge&logo=jest&logoColor=white](https://jestjs.io)
 [![Architecture: Hexagonal](https://shields.io)](#architecture--system-design)
 [![Database: Prisma](https://shields.io)](https://prisma.io)
 
