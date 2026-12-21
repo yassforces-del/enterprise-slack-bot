@@ -1,10 +1,10 @@
 # 🤖 Enterprise Slack Bot Core (Multi-Tenant SaaS CRM & Automated Approvals)
 
 <p align="left">
-  <a href="https://typescriptlang.org"><img src="https://DOMAINE_IMAGE/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"></a>
-  <a href="https://jestjs.io"><img src="https://DOMAINE_IMAGE/badge/Coverage-99.01%25-brightgreen?style=for-the-badge&logo=jest&logoColor=white" alt="Jest Coverage"></a>
-  <a href="#architecture--system-design"><img src="https://DOMAINE_IMAGE/badge/Architecture-Hexagonal-blueviolet?style=for-the-badge" alt="Architecture"></a>
-  <a href="https://prisma.io"><img src="https://DOMAINE_IMAGE/badge/Database-Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma"></a>
+  <a href="https://typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"></a>
+  <a href="https://jestjs.io"><img src="https://img.shields.io/badge/Coverage-99.01%25-brightgreen?style=for-the-badge&logo=jest&logoColor=white" alt="Jest Coverage"></a>
+  <a href="#architecture--system-design"><img src="https://img.shields.io/badge/Architecture-Hexagonal-blueviolet?style=for-the-badge" alt="Architecture"></a>
+  <a href="https://prisma.io"><img src="https://img.shields.io/badge/Database-Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma"></a>
 </p>
 
 
