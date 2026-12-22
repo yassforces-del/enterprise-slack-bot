@@ -1,12 +1,14 @@
 # 🤖 Enterprise Slack Bot Core (Multi-Tenant SaaS CRM & Automated Approvals)
 
 <p align="left">
+  <a href="https://github.com"><img src="https://github.com" alt="CI Pipeline"></a>
   <a href="https://typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"></a>
   <a href="https://jestjs.io"><img src="https://img.shields.io/badge/Coverage-99.02%25-brightgreen?style=for-the-badge&logo=jest&logoColor=white" alt="Jest Coverage"></a>
   <a href="#architecture--system-design"><img src="https://img.shields.io/badge/Architecture-Hexagonal-blueviolet?style=for-the-badge" alt="Architecture"></a>
   <a href="https://prisma.io"><img src="https://img.shields.io/badge/Database-Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma"></a>
 </p>
 
+  
 
 
 A production-grade, **multi-tenant SaaS Slack bot** designed to manage team-isolated ticket approvals, interactive wizards, and real-time CRM analytics. Built with TypeScript, Prisma, and tested with exceptional code coverage (**99.02% line coverage** across **314 passing tests** in **30 test suites**). Demonstrates clean hexagonal architecture, strict dependency injection, and cryptographically/logically secure tenant isolation.
