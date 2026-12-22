@@ -1,7 +1,7 @@
 # 🤖 Enterprise Slack Bot Core (Multi-Tenant SaaS CRM & Automated Approvals)
 
 <p align="left">
-  <a href="https://github.com"><img src="https://github.com" alt="CI Pipeline"></a>
+  <a href="https://github.com/yassforces-del/enterprise-slack-bot/actions/workflows/ci.yml"><img src="https://github.com/yassforces-del/enterprise-slack-bot/actions/workflows/ci.yml/badge.svg" alt="CI Pipeline"></a>
   <a href="https://typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"></a>
   <a href="https://jestjs.io"><img src="https://img.shields.io/badge/Coverage-99.02%25-brightgreen?style=for-the-badge&logo=jest&logoColor=white" alt="Jest Coverage"></a>
   <a href="#architecture--system-design"><img src="https://img.shields.io/badge/Architecture-Hexagonal-blueviolet?style=for-the-badge" alt="Architecture"></a>
