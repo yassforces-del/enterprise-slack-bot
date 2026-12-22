@@ -84,13 +84,15 @@ describe('slackInstallationStore', () => {
       );
     });
 
-    test('should do nothing if teamId or botToken is missing', async () => {
+    test('should throw error if teamId or botToken is missing', async () => {
       const invalidInstallation: Installation = {
         team: { id: TEST_TEAM_ID },
         // missing bot token
       } as unknown as Installation;
 
-      await slackInstallationStore.storeInstallation(invalidInstallation);
+      await expect(slackInstallationStore.storeInstallation(invalidInstallation)).rejects.toThrow(
+        'Team ID and Bot Token are required to store installation'
+      );
 
       expect(mockWorkspaceService.registerWorkspace).not.toHaveBeenCalled();
       expect(mockLogger.info).not.toHaveBeenCalled();
@@ -162,11 +164,13 @@ describe('slackInstallationStore', () => {
       expect(mockLogger.info).toHaveBeenCalledWith(`🗑️ Workspace ${TEST_TEAM_ID} deleted.`);
     });
 
-    test('should do nothing if teamId is not provided in query', async () => {
+    test('should throw error if teamId is not provided in query', async () => {
       const query = {} as InstallationQuery<boolean>;
 
       if (slackInstallationStore.deleteInstallation) {
-        await expect(slackInstallationStore.deleteInstallation(query)).resolves.toBeUndefined();
+        await expect(slackInstallationStore.deleteInstallation(query)).rejects.toThrow(
+          'Team ID is required to delete installation'
+        );
       }
       expect(mockWorkspaceService.removeWorkspace).not.toHaveBeenCalled();
     });

@@ -1,4 +1,3 @@
-// @ts-check
 import { InstallationStore, Installation, InstallationQuery } from '@slack/bolt';
 import { workspaceService } from '../../config/container';
 import logger from '../../utils/logger';
@@ -9,16 +8,18 @@ export const slackInstallationStore: InstallationStore = {
     const botToken = installation.bot?.token;
     const teamName = installation.enterprise?.name || installation.team?.name;
 
-    if (teamId && botToken) {
-      await workspaceService.registerWorkspace({
-        teamId,
-        teamName: teamName || 'Workspace',
-        botToken,
-        installedAt: new Date(),
-        updatedAt: new Date(),
-      });
-      logger.info(`✅ Workspace ${teamId} saved/updated in database.`);
+    if (!teamId || !botToken) {
+      throw new Error('Team ID and Bot Token are required to store installation');
     }
+
+    await workspaceService.registerWorkspace({
+      teamId,
+      teamName: teamName || 'Workspace',
+      botToken,
+      installedAt: new Date(),
+      updatedAt: new Date(),
+    });
+    logger.info(`✅ Workspace ${teamId} saved/updated in database.`);
   },
 
   fetchInstallation: async (installQuery: InstallationQuery<boolean>): Promise<Installation> => {
@@ -49,9 +50,11 @@ export const slackInstallationStore: InstallationStore = {
     const query = installQuery as { teamId?: string };
     const teamId = query.teamId;
 
-    if (teamId) {
-      await workspaceService.removeWorkspace(teamId);
-      logger.info(`🗑️ Workspace ${teamId} deleted.`);
+    if (!teamId) {
+      throw new Error('Team ID is required to delete installation');
     }
+
+    await workspaceService.removeWorkspace(teamId);
+    logger.info(`🗑️ Workspace ${teamId} deleted.`);
   },
 };
