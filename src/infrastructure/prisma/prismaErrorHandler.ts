@@ -24,14 +24,15 @@ export class DatabaseError extends Error {
  */
 export function handlePrismaError(error: unknown, entityName: string): never {
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
-    const metaObj = error.meta 
+    const metaObj = error.meta;
 
     switch (error.code) {
       case 'P2002': {
+        const modelName = typeof metaObj?.modelName === 'string' ? metaObj.modelName : entityName;
         const rawTarget = metaObj?.target;
         const target = Array.isArray(rawTarget) ? rawTarget.join(', ') : 'field';
-        const message = `${entityName} with this (${target}) already exists.`;
-        
+        const message = `${modelName} with this (${target}) already exists.`;
+
         logger.warn(`[Prisma] Unique constraint violation on ${entityName}`, {
           code: error.code,
           target,
@@ -55,7 +56,10 @@ export function handlePrismaError(error: unknown, entityName: string): never {
 
       case 'P2003': {
         const fieldName = typeof metaObj?.field_name === 'string' ? metaObj.field_name : '';
-        const cleanField = fieldName.replace(/Id_fkey|_fkey|Id|id/g, '').trim();
+        const cleanField = fieldName
+          .replace(/(Id_fkey|_fkey|Id|id)$/, '')
+          .replace(/^[A-Za-z]+_/, '')
+          .trim();
         const relatedEntity = cleanField ? cleanField.charAt(0).toUpperCase() + cleanField.slice(1) : entityName;
         const message = `${relatedEntity} reference not found or relational constraint failed.`;
 

@@ -5,7 +5,7 @@ import { handlePrismaError, DatabaseError } from '../src/infrastructure/prisma/p
 describe('Prisma Error Handler', () => {
   const entity = 'Ticket';
 
-  it('should handle P2002 (Unique constraint violation)', () => {
+  it('should handle P2002 (Unique constraint violation) using entityName fallback', () => {
     const prismaError = new Prisma.PrismaClientKnownRequestError(
       'Unique constraint failed',
       { code: 'P2002', clientVersion: '5.0.0', meta: { target: ['title'] } }
@@ -18,6 +18,22 @@ describe('Prisma Error Handler', () => {
       const err = error as DatabaseError;
       expect(err.code).toBe('P2002');
       expect(err.message).toContain('Ticket with this (title) already exists');
+    }
+  });
+
+  it('should handle P2002 using meta.modelName when provided', () => {
+    const prismaError = new Prisma.PrismaClientKnownRequestError(
+      'Unique constraint failed',
+      { code: 'P2002', clientVersion: '5.0.0', meta: { modelName: 'Workspace', target: ['teamId'] } }
+    );
+
+    try {
+      handlePrismaError(prismaError, entity);
+    } catch (error) {
+      const err = error as DatabaseError;
+      expect(err.code).toBe('P2002');
+      expect(err.resource).toBe('Ticket');
+      expect(err.message).toContain('Workspace with this (teamId) already exists');
     }
   });
 
@@ -44,6 +60,21 @@ describe('Prisma Error Handler', () => {
     );
 
     expect(() => handlePrismaError(prismaError, entity)).toThrow(DatabaseError);
+    try {
+      handlePrismaError(prismaError, entity);
+    } catch (error) {
+      const err = error as DatabaseError;
+      expect(err.code).toBe('P2003');
+      expect(err.message).toContain('Workspace reference not found');
+    }
+  });
+
+  it('should handle P2003 with table-prefixed foreign key name (e.g. Ticket_workspaceId_fkey)', () => {
+    const prismaError = new Prisma.PrismaClientKnownRequestError(
+      'Foreign key constraint failed',
+      { code: 'P2003', clientVersion: '5.0.0', meta: { field_name: 'Ticket_workspaceId_fkey' } }
+    );
+
     try {
       handlePrismaError(prismaError, entity);
     } catch (error) {
