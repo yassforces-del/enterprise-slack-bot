@@ -1,4 +1,3 @@
-// @ts-check
 import { IWorkspaceRepository } from '../../domain/ports/IWorkspaceRepository';
 import { Workspace } from '../../domain/types/Workspace';
 
@@ -6,7 +5,7 @@ export class WorkspaceService {
   constructor(private readonly workspaceRepository: IWorkspaceRepository) {}
 
   /**
-   * Enregistre ou met à jour un workspace (généralement appelé lors de l'installation du bot Slack)
+   * Registers or updates a workspace (typically called during Slack bot installation)
    */
   async registerWorkspace(workspace: Workspace): Promise<Workspace> {
     const workspaceData: Workspace = {
@@ -18,7 +17,7 @@ export class WorkspaceService {
   }
 
   /**
-   * Récupère un workspace à partir de son teamId Slack
+   * Retrieves a workspace by its Slack teamId
    */
   async getWorkspaceByTeamId(teamId: string): Promise<Workspace | null> {
     if (!teamId) {
@@ -29,7 +28,7 @@ export class WorkspaceService {
   }
 
   /**
-   * Supprime un workspace (lors de la désinstallation du bot)
+   * Deletes a workspace (called when the bot is uninstalled)
    */
   async removeWorkspace(teamId: string): Promise<void> {
     if (!teamId) {
