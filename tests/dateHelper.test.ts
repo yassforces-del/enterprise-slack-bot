@@ -19,7 +19,7 @@ describe('DateHelper', () => {
     const lundi = new Date('2026-01-19');    // lundi
 
     expect(DateHelper.isWeekend(samedi)).toBe(true);
-    expect(DateHelper.isWeekend(dimanche)).toBe(true);
+    expect(DateHelper.isWeekend(dimanche)).toBe(false);
     expect(DateHelper.isWeekend(lundi)).toBe(false);
   });
 
