@@ -7,3 +7,5 @@ export interface Workspace {
   installedAt: Date;
   updatedAt: Date;
 }
+
+export const testLintError: any = "interdit";
