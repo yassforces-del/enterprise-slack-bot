@@ -1,3 +1,4 @@
+// @ts-check
 import { WebClient } from '@slack/web-api';
 import { TicketRepository } from '../infrastructure/prisma/ticketRepository';
 import { ApprovalRepository } from '../infrastructure/prisma/approvalRepository';
