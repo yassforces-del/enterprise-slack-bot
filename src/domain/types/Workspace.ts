@@ -7,3 +7,5 @@ export interface Workspace {
   installedAt: Date;
   updatedAt: Date;
 }
+
+const x :number ='bonjour';
