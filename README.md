@@ -3,10 +3,10 @@
 <p align="left">
   <a href="https://github.com/yassforces-del/enterprise-slack-bot/actions/workflows/ci.yml"><img src="https://github.com/yassforces-del/enterprise-slack-bot/actions/workflows/ci.yml/badge.svg" alt="CI Pipeline"></a>
   <a href="https://typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"></a>
-  <a href="https://jestjs.io"><img src="https://shields.io" alt="Jest Coverage"></a>
+  <a href="https://jestjs.io"><img src="https://img.shields.io/badge/Coverage-99.1%25-brightgreen?style=for-the-badge&logo=jest&logoColor=white" alt="Jest Coverage"></a>
   <a href="#architecture--system-design"><img src="https://img.shields.io/badge/Architecture-Hexagonal-blueviolet?style=for-the-badge" alt="Architecture"></a>
-  <a href="https://prisma.io"><img src="https://shields.io" alt="Prisma"></a>
-  <a href="https://google.dev"><img src="https://shields.io" alt="Gemini AI"></a>
+  <a href="https://prisma.io"><img src="https://img.shields.io/badge/Database-Prisma%20%2B%20pgvector-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma"></a>
+  <a href="https://google.dev"><img src="https://img.shields.io/badge/AI%20%26%20RAG-Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Gemini AI"></a>
 </p>
 
 A production-grade, **multi-tenant SaaS Slack bot** designed to manage team-isolated ticket approvals, interactive wizards, real-time CRM analytics, and an AI-powered RAG knowledge base. Built with TypeScript, Prisma (`pgvector`), and Gemini AI, and tested with exceptional code coverage (**99.1% line coverage** across **328 passing tests** in **33 test suites**). Demonstrates clean hexagonal architecture, strict dependency injection, and cryptographically/logically secure tenant isolation.
