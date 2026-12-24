@@ -1,4 +1,3 @@
-// @ts-check
 /**
  * Main entry point for the Slack application.
  *
@@ -73,6 +72,16 @@ app.use(async ({ next }) => {
   console.time(label);
   await next();
   console.timeEnd(label);
+});
+// --------------------------------------------------
+// Global error handler (Bolt SDK safety net)
+// --------------------------------------------------
+app.error(async (error) => {
+  logger.error(
+    '❌ Unhandled Slack Bolt error',
+    error instanceof Error ? error.message : String(error)
+  );
+  await Promise.resolve();
 });
 
 // --------------------------------------------------
