@@ -20,6 +20,17 @@
                 "command": "/dashboard",
                 "description": "Displays your real-time CRM dashboard and ticket metrics",
                 "should_escape": false
+            },
+            {
+                "command": "/learn",
+                "description": "• Add a knowledge document to your team's AI base",
+                "should_escape": false,
+                "usage_hint": "Document Title | Content to memorize"
+            },
+            {
+                "command": "/ask",
+                "description": "Ask a What is our refund policy?question to your team's AI knowledge assistant",
+                "should_escape": false
             }
         ]
     },
