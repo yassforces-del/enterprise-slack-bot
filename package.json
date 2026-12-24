@@ -26,6 +26,7 @@
   "license": "ISC",
   "description": "Slack bot built with TypeScript, Prisma and Jest",
   "dependencies": {
+    "@google/genai": "^3.12.0",
     "@prisma/client": "^6.19.3",
     "@slack/bolt": "^4.6.0",
     "axios": "^1.13.2",

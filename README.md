@@ -1,22 +1,22 @@
-# 🤖 Enterprise Slack Bot Core (Multi-Tenant SaaS CRM & Automated Approvals)
+# 🤖 Enterprise Slack Bot Core (Multi-Tenant SaaS CRM, Automated Approvals & AI RAG)
 
 <p align="left">
   <a href="https://github.com/yassforces-del/enterprise-slack-bot/actions/workflows/ci.yml"><img src="https://github.com/yassforces-del/enterprise-slack-bot/actions/workflows/ci.yml/badge.svg" alt="CI Pipeline"></a>
   <a href="https://typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"></a>
-  <a href="https://jestjs.io"><img src="https://img.shields.io/badge/Coverage-99.02%25-brightgreen?style=for-the-badge&logo=jest&logoColor=white" alt="Jest Coverage"></a>
+  <a href="https://jestjs.io"><img src="https://shields.io" alt="Jest Coverage"></a>
   <a href="#architecture--system-design"><img src="https://img.shields.io/badge/Architecture-Hexagonal-blueviolet?style=for-the-badge" alt="Architecture"></a>
-  <a href="https://prisma.io"><img src="https://img.shields.io/badge/Database-Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma"></a>
+  <a href="https://prisma.io"><img src="https://shields.io" alt="Prisma"></a>
+  <a href="https://google.dev"><img src="https://shields.io" alt="Gemini AI"></a>
 </p>
 
-
-
-A production-grade, **multi-tenant SaaS Slack bot** designed to manage team-isolated ticket approvals, interactive wizards, and real-time CRM analytics. Built with TypeScript, Prisma, and tested with exceptional code coverage (**99.02% line coverage** across **314 passing tests** in **30 test suites**). Demonstrates clean hexagonal architecture, strict dependency injection, and cryptographically/logically secure tenant isolation.
+A production-grade, **multi-tenant SaaS Slack bot** designed to manage team-isolated ticket approvals, interactive wizards, real-time CRM analytics, and an AI-powered RAG knowledge base. Built with TypeScript, Prisma (`pgvector`), and Gemini AI, and tested with exceptional code coverage (**99.1% line coverage** across **328 passing tests** in **33 test suites**). Demonstrates clean hexagonal architecture, strict dependency injection, and cryptographically/logically secure tenant isolation.
 
 ---
 
 ## ⚡ Key Features & Resilience Suite
 
 - **Multi-Tenant SaaS Architecture (`teamId` & Workspaces):** Secure data separation allowing the bot to serve multiple distinct Slack workspaces concurrently via custom multi-tenant installation stores (`slackInstallationStore`) with zero risk of data leakage or IDOR vulnerabilities.
+- **Multi-Tenant AI Knowledge Base (RAG):** Team-isolated vector search powered by PostgreSQL `pgvector` and Google Gemini (`gemini-embedding-001` + `gemini-3.5-flash-lite`). Supports document chunking & ingestion (`/learn Title | Content`) and grounded Q&A (`/ask Question`) strictly scoped by `teamId`.
 - **CRM Dashboard (`/dashboard`):** Real-time ticket analytics, status breakdowns, and team-scoped ticket feeds rendered instantly via Slack Block Kit.
 - **Ticket Wizard:** Stateful 3-step interactive ticket creation wizard within Slack modals.
 - **Approval Workflow:** One-click asynchronous action logs (approve/reject) with instant state feedback and manager notifications.
@@ -28,19 +28,19 @@ A production-grade, **multi-tenant SaaS Slack bot** designed to manage team-isol
 ## 📐 Architecture & System Design
 
 ### 🔹 Hexagonal Architecture (Ports & Adapters)
-- **Domain:** Pure framework-agnostic business logic (`domain/services`, `domain/types`, `domain/ports`). Completely isolated from Slack and Database layers.
-- **Handlers:** Slack entry points acting as primary driving adapters (dashboard, wizard, approvals, feedback, messages, weather).
-- **Repositories & Adapters:** Database infrastructure layer using `infrastructure/prisma` and `infrastructure/slack` with strict tenant scoping.
-- **Services:** Orchestration layer handling core business rules (including `DashboardService`, `TicketService`, and `WorkspaceService`).
+- **Domain:** Pure framework-agnostic business logic (`domain/services`, `domain/types`, `domain/ports`). Completely isolated from Slack, AI SDKs, and Database layers.
+- **Handlers:** Slack entry points acting as primary driving adapters (dashboard, wizard, approvals, RAG `/learn` & `/ask`, feedback, messages, weather).
+- **Repositories & Adapters:** Infrastructure adapters using `infrastructure/prisma`, `infrastructure/slack`, and `infrastructure/external-apis` with strict tenant scoping.
+- **Services:** Orchestration layer handling core business rules (including `DashboardService`, `TicketService`, `WorkspaceService`, and `RagService`).
 
 ### 🔹 Multi-Tenancy & Data Isolation
-- **Tenant Context (`teamId`):** Injected into every service signature, repository query, and approval payload.
-- **Secure Queries:** Employs tenant-scoped operations combining record identifiers with `teamId` filters to guarantee strict data boundaries between different Slack organizations.
+- **Tenant Context (`teamId`):** Injected into every service signature, repository query, vector similarity search, and approval payload.
+- **Secure Queries:** Employs tenant-scoped operations combining record identifiers and cosine similarity queries (`<=>`) with `teamId` filters to guarantee strict data boundaries between different Slack organizations.
 
 ### 🔹 Dependency Injection & IoC Container
-- **Decoupling:** Services receive repositories via constructor injection, keeping the domain independent from the database driver.
-- **Testing:** Allows seamless injection of mock objects instead of hitting real databases.
-- **Container (`src/config/container.ts`):** Centralized IoC layer that instantiates repositories once, injects them into services, and exposes services to presentation handlers.
+- **Decoupling:** Services receive repositories and external providers via constructor injection, keeping the domain independent from infrastructure drivers.
+- **Testing:** Allows seamless injection of mock objects instead of hitting real databases or AI APIs.
+- **Container (`src/config/container.ts`):** Centralized IoC layer that instantiates repositories and adapters once, injects them into services, and exposes services to presentation handlers.
 
 ## 📂 Project Structure
 
@@ -54,7 +54,9 @@ src/
 │
 ├── domain/
 │   ├── ports/
+│   │   ├── IAiProvider.ts
 │   │   ├── IApprovalRepository.ts
+│   │   ├── IKnowledgeRepository.ts
 │   │   ├── ITicketRepository.ts
 │   │   └── IWorkspaceRepository.ts
 │   ├── services/
@@ -62,6 +64,7 @@ src/
 │   │   ├── dashboardService.ts
 │   │   ├── lazyLoadService.ts
 │   │   ├── notificationManager.ts
+│   │   ├── ragService.ts
 │   │   ├── ticketService.ts
 │   │   └── WorkspaceService.ts
 │   └── types/
@@ -74,6 +77,7 @@ src/
 │   ├── dashboardHandler.ts
 │   ├── feedbackHandler.ts
 │   ├── messageHandler.ts
+│   ├── ragHandler.ts
 │   ├── ticketActionHandler.ts
 │   ├── ticketWizardHandler.ts
 │   ├── weatherHandler.ts
@@ -81,9 +85,11 @@ src/
 │
 ├── infrastructure/
 │   ├── external-apis/
+│   │   ├── geminiAiAdapter.ts
 │   │   └── weather.ts
 │   ├── prisma/
 │   │   ├── approvalRepository.ts
+│   │   ├── knowledgeRepository.ts
 │   │   ├── prisma.ts
 │   │   ├── prismaErrorHandler.ts
 │   │   ├── ticketRepository.ts
@@ -117,7 +123,7 @@ src/
 
 ## 🧪 Bulletproof Testing
 
-The strict decoupling of the domain layer allows for lightning-fast, deterministic test execution with exceptional coverage (**99.02% line coverage** across all **314 passing tests** in **30 test suites**).
+The strict decoupling of the domain layer allows for lightning-fast, deterministic test execution with exceptional coverage (**99.1% line coverage** across all **328 passing tests** in **33 test suites**).
 
 ```bash
 npm test
@@ -147,11 +153,13 @@ SLACK_CLIENT_SECRET="your-slack-client-secret"
 SLACK_STATE_SECRET="your-random-state-secret"
 SLACK_MANAGER_ID="U0123456789"
 OPENWEATHER_API_KEY="your-openweather-api-key"
+GEMINI_API_KEY="your-gemini-api-key"
 MAX_TICKETS_PER_USER=5
 ```
 
 ### 3. Database Migration & Run
 ```bash
-npx prisma migrate dev
+npx prisma db push
+npx prisma generate
 npm run dev
 ```

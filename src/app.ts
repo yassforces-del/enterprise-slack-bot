@@ -22,6 +22,8 @@ import { registerFeedbackHandlers } from './handlers/feedbackHandler';
 import { registerApprovalHandlers } from './handlers/ApprovalRequestHandler';
 import { registerTicketActionHandlers } from './handlers/ticketActionHandler';
 import { registerDashboardHandler } from './handlers/dashboardHandler';
+import { registerRagHandlers } from './handlers/ragHandler';
+
 
 // --------------------------------------------------
 // Verify Slack tokens
@@ -94,6 +96,9 @@ registerFeedbackHandlers(app);
 registerApprovalHandlers(app);
 registerTicketActionHandlers(app);
 registerDashboardHandler(app);
+registerRagHandlers(app);
+
+
 
 // --------------------------------------------------
 // Start the application
