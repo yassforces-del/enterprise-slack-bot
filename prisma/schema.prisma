@@ -1,10 +1,12 @@
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
 }
 
 model Ticket {
@@ -21,9 +23,9 @@ model Ticket {
   managerComment String?
   teamId         String
 
-  @@index([teamId])// index for teamId to optimize queries filtering by team
-  @@index([status])// index for status to optimize queries filtering by status  
-  @@index([teamId, status])// composite index for teamId and status to optimize queries filtering by both
+  @@index([teamId])
+  @@index([status])
+  @@index([teamId, status])
 }
 
 model ApprovalRequest {
@@ -42,18 +44,29 @@ model ApprovalRequest {
   rejectionReason   String?
   teamId            String
 
-  @@index([teamId])// index for teamId to optimize queries filtering by team
-  @@index([status])// index for status to optimize queries filtering by status
-  @@index([assignedToManager])//index for assignedToManager to optimize queries filtering by assigned manager
-  @@index([teamId, status])//composite index for teamId and status to optimize queries filtering by both
+  @@index([teamId])
+  @@index([status])
+  @@index([assignedToManager])
+  @@index([teamId, status])
 }
 
 model Workspace {
   teamId      String   @id
   teamName    String?
   botToken    String
-  installedAt DateTime @default(now())// timestamp for when the bot was installed
-  updatedAt   DateTime @updatedAt // timestamp for when the bot was last updated
+  installedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model KnowledgeChunk {
+  id        String                      @id @default(cuid())
+  teamId    String
+  title     String
+  content   String
+  embedding Unsupported("vector(768)")?
+  createdAt DateTime                    @default(now())
+
+  @@index([teamId])
 }
 
 enum Priority {
